@@ -1,4 +1,3 @@
-# communication-protocols-analysis
 # Communication Protocols Analysis
 
 ## Overview
