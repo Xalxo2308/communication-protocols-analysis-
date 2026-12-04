@@ -1,0 +1,11 @@
+source_document,printed_page,figure,frame_number,protocol,field,value
+labnotes2.pdf,6,Figure 2,18,Frame,Frame length,"397 bytes on wire; 397 bytes captured"
+labnotes2.pdf,6,Figure 2,18,Ethernet II,Source MAC,aa:d8:55:4b:74:9e
+labnotes2.pdf,6,Figure 2,18,Ethernet II,Destination MAC,52:c4:44:86:73:c6
+labnotes2.pdf,6,Figure 2,18,IPv4,Source address,10.1.9.254
+labnotes2.pdf,6,Figure 2,18,IPv4,Destination address,10.0.6.1
+labnotes2.pdf,6,Figure 2,18,UDP,Source port,53
+labnotes2.pdf,6,Figure 2,18,UDP,Destination port,33295
+labnotes2.pdf,6,Figure 2,18,UDP,Source port hexadecimal,0x0035
+labnotes2.pdf,6,Figure 2,18,DNS,Message type,Response
+labnotes2.pdf,6,Figure 2,18,DNS,Referenced query name,locationservices.mozilla.com
