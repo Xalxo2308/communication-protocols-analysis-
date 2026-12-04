@@ -26,7 +26,7 @@
 <text class="headtxt" x="870" y="225">Length</text>
 <text class="headtxt" x="970" y="225">Info</text>
 <line class="row" x1="20" y1="240" x2="1420" y2="240"/>
-{#ROWS}
+
 <rect class="selected" x="21" y="286" width="1398" height="36"/>
 <text class="selectedtxt" x="38" y="310">18</text>
 <text class="selectedtxt" x="105" y="310">26.9676…</text>
