@@ -1,0 +1,9 @@
+source_document,printed_page,filter_expression,purpose
+labnotes2.pdf,8,"ip.addr == 10.0.3.1","Display packets whose source or destination IPv4 address is h3"
+labnotes2.pdf,8,"ip.src == 10.0.3.1","Display packets originating from h3"
+labnotes2.pdf,8,"(ip.addr == 10.0.3.1) || ospf","Display packets involving h3 or packets decoded as OSPF"
+labnotes2.pdf,8,"arp","Display ARP packets"
+labnotes2.pdf,8,"dns","Display DNS packets"
+labnotes2.pdf,8,"udp","Display UDP packets"
+labnotes2.pdf,8,"icmp","Display ICMP packets"
+labnotes2.pdf,8,"tcp.flags.syn == 1","Display TCP packets with the SYN flag set; shown in the Figure 3 expression editor"
