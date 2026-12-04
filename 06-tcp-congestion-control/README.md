@@ -1,158 +1,118 @@
-# TCP Performance and Congestion-Control Analysis
+# TCP Performance and Congestion-Control Experiments
 
-## Overview
+## 1. Laboratory Context
 
-This section documents the TCP performance and congestion-control component of the Communication Protocols (49202) laboratory work undertaken as part of the Master of Engineering (Telecommunications) program at the University of Technology Sydney (UTS).
+The Lab 3 exercise compares TCP behaviour under different congestion-control variants in the UTS Mininet OSPF topology. The handout explicitly names **Reno, Cubic and BBR** and asks students to compare throughput, TCP behaviour and the effect of competing flows.
 
-TCP congestion control regulates the amount of data a sender injects into the network to reduce the likelihood of congestion. Different congestion-control algorithms can respond differently to changing network conditions. A meaningful comparison therefore requires clearly defined test conditions and measurements.
+The course notes provide experiment commands and test conditions, but do not provide the student's own measurement output. This page records the documented experiment design and separates it from the results still needed.
 
-This page provides a framework for documenting the laboratory experiments. The algorithms tested, commands, configuration values and measured results must be entered from the original laboratory work; they are not assumed here.
+## 2. Algorithms in the Experiment
 
-## Objectives
-
-- Understand the purpose of TCP congestion control.
-- Identify the congestion-control algorithms actually used in the laboratory.
-- Conduct or document TCP performance tests under defined conditions.
-- Examine throughput and other relevant TCP performance indicators.
-- Compare results only when test conditions and measurement methods are consistent.
-- Interpret the effect of network conditions using packet-level evidence.
-
-## Background
-
-TCP congestion control helps a sender adapt its transmission behaviour to the capacity available in the network. It is distinct from TCP flow control, which uses the receiver-advertised window to prevent a sender from overwhelming the receiver.
-
-Important concepts include:
-
-| Concept | Description |
+| Variant | How it is selected in the handout |
 |---|---|
-| Congestion window (cwnd) | Sender-side limit on the amount of unacknowledged data that may be in flight due to congestion control |
-| Slow start | TCP congestion-control phase used to increase the sending rate rapidly under defined conditions |
-| Congestion avoidance | Behaviour used to increase the congestion window more cautiously |
-| Slow-start threshold (ssthresh) | Threshold used by TCP congestion-control algorithms to determine changes in congestion-control behaviour |
-| RTT | Round-trip time of a packet and its acknowledgement |
-| Loss response | Algorithm behaviour after detecting or inferring packet loss or congestion |
-| Retransmission | Re-sending of TCP data when the sender determines that it is necessary |
+| TCP Reno | `-C reno` |
+| TCP Cubic | `-C cubic` |
+| TCP BBR | `-C bbr` |
 
-The exact behaviour depends on the TCP implementation and congestion-control algorithm. Do not assume every algorithm uses identical mechanisms or responds identically to the same network condition.
+The Lab 3 notes identify Cubic as the `iperf3` default in their option summary, but the comparison tasks explicitly select the variants so the test configuration is clear.
 
-## Experimental Environment
+## 3. Baseline Test: h1 to h4
 
-Document the environment used in the actual laboratory:
+The handout starts an `iperf3` server on h4:
 
-| Item | Laboratory configuration |
+```bash
+iperf3 -s
+```
+
+It starts a continuous ping to h5 and prepares a Wireshark capture on h1. The Reno baseline client command is:
+
+```bash
+iperf3 -c h4 -t 30 -O 5 -C reno -Z
+```
+
+The test uses:
+- h1 as client and h4 as server;
+- a 30-second transfer;
+- a 5-second initial statistics exclusion;
+- TCP Reno;
+- zero-copy transfer.
+
+The same command structure is used for the other variants by changing the algorithm argument:
+
+```bash
+iperf3 -c h4 -t 30 -O 5 -C cubic -Z
+iperf3 -c h4 -t 30 -O 5 -C bbr -Z
+```
+
+## 4. Wireshark Analysis
+
+After each run, the lab notes instruct students to stop the Wireshark capture, identify the data-transfer TCP stream and examine its throughput graph.
+
+The handout gives this example filter:
+
+```
+tcp.stream eq 1
+```
+
+It notes that stream 0 is used by `iperf3` as a control connection to negotiate analysis options, while stream 1 is the data-transfer stream in the described test. The first packet in the selected data stream is identified by the SYN flag. The graph is opened through **Statistics → TCP Stream Graphs → Throughput**.
+
+The notes ask students to qualitatively compare Reno, Cubic and BBR and identify the slow-start portion of the stream graph.
+
+## 5. Path-Distance Experiment
+
+The handout asks students to run the `iperf3` test against servers on other hosts or routers, including a nearby path such as h1 to r1 and more distant paths.
+
+The item to observe is the maximum congestion-window value reported on the client side. The lab connects this observation to path delay and the **bandwidth-delay product**. The actual congestion-window values and path comparisons are not supplied in the notes and must come from the student's runs.
+
+## 6. UDP Load Experiment
+
+The Lab 3 notes also compare TCP behaviour with UDP load. The documented UDP commands are:
+
+```bash
+iperf3 -u -c h4 -t 30 -Z
+iperf3 -u -c h4 -t 30 -Z -b 10M
+```
+
+The first command uses the default UDP target rate of 1 Mb/s. The second requests 10 Mb/s. The lab asks students to increase the offered load until packet loss is observed, compare sender-side and receiver-side bitrate, and monitor ping latency.
+
+## 7. “Protocol Fight” — Competing Flows
+
+The second Lab 3 task creates competing flows:
+
+| Flow | Source | Destination | Traffic |
+|---|---|---|---|
+| Background TCP flow | h2 | h5 | Long TCP flow (the notes suggest 1000 seconds) |
+| Contending UDP flow | h1 | h4 | UDP load increased in 10 Mb/s steps up to 100 Mb/s |
+| Follow-up competing TCP flow | h1 | h4 | TCP flow added after the UDP flow is stopped |
+
+The notes then ask students to investigate whether two TCP flows share bandwidth roughly equally and to compare same-algorithm and mixed-algorithm pairs:
+
+- Reno versus Reno
+- Cubic versus Cubic
+- BBR versus BBR
+- Reno versus Cubic
+- Reno versus BBR
+- Cubic versus BBR
+
+These are the comparisons specified by the lab sheet; no fairness result or algorithm ranking is asserted here.
+
+## 8. Results Record
+
+The following experiment outputs were not present in the available subject files at the time this page was updated:
+
+| Result required | Evidence needed |
 |---|---|
-| Virtualisation environment | To be recorded |
-| Network emulator | To be recorded |
-| Mininet topology | To be recorded |
-| Host operating system and version | To be recorded |
-| TCP congestion-control algorithm(s) | To be recorded from the experiment |
-| Link bandwidth or capacity | To be recorded if configured |
-| Network delay or RTT setting | To be recorded if configured |
-| Packet-loss setting | To be recorded if configured |
-| Traffic-generation tool and command | To be recorded |
-| Capture method | To be recorded |
+| Reno throughput | `iperf3` client/server output |
+| Cubic throughput | `iperf3` client/server output |
+| BBR throughput | `iperf3` client/server output |
+| Maximum congestion window by path | Client output or recorded terminal data |
+| TCP stream throughput graphs | Wireshark screenshots or capture files |
+| UDP packet loss and jitter | UDP `iperf3` output |
+| TCP/UDP interaction | Throughput output and ping observations |
+| Competing-flow fairness | Measurements from both TCP flows |
 
-## Experimental Workflow
+The result section should be completed from the original measurements. A single run should not be treated as proof that one congestion-control variant is universally better.
 
-### 1. Establish the baseline
+## Source
 
-Record the network topology, host configuration and baseline conditions before comparing algorithms. Confirm which parameters are held constant across tests.
-
-### 2. Identify the congestion-control configuration
-
-Record the algorithm configured on the sending host for each test. Use the laboratory's actual procedure to verify the active algorithm before generating traffic.
-
-### 3. Generate TCP traffic
-
-Run the traffic workload specified in the laboratory. Record the command, endpoints, transfer size or duration and number of concurrent flows.
-
-### 4. Capture and collect measurements
-
-Use the laboratory's measurement method to collect the relevant performance data. Where packet captures are used, record the capture filename and the stream or endpoints analysed.
-
-### 5. Repeat under comparable conditions
-
-Run each algorithm under the same workload and network conditions when the purpose is a direct comparison. Record any unavoidable differences between runs.
-
-### 6. Analyse and compare
-
-Calculate the performance metrics using a consistent method. Relate differences to the observed network conditions and packet-level evidence without assuming that one algorithm must always perform best.
-
-## Performance Metrics
-
-| Metric | Why it matters |
-|---|---|
-| Throughput | Indicates the data-transfer rate achieved during the measurement interval |
-| Goodput | Indicates the rate of useful application data delivered |
-| RTT | Helps describe path delay and its variation |
-| Retransmissions | Can indicate data loss or other delivery problems, subject to capture limitations |
-| Packet loss | Helps characterise network conditions when measured reliably |
-| Congestion-window behaviour | Helps explain how the sender adjusts outstanding data, if the data is available |
-| Fairness | Can be considered when multiple flows share a bottleneck |
-
-Only report metrics that were actually collected or can be reliably derived from the available evidence.
-
-## Comparison Record
-
-Use one row per test run:
-
-| Item | Algorithm / Run 1 | Algorithm / Run 2 |
-|---|---|---|
-| Algorithm name | To be recorded | To be recorded |
-| Test duration | To be recorded | To be recorded |
-| Workload | To be recorded | To be recorded |
-| Network conditions | To be recorded | To be recorded |
-| Throughput | To be measured | To be measured |
-| RTT | To be measured, if available | To be measured, if available |
-| Retransmissions | To be measured, if available | To be measured, if available |
-| Other observations | To be recorded | To be recorded |
-
-Add more columns or a separate table if the laboratory tested more than two algorithms. Do not populate this table with estimated or illustrative results.
-
-## Analysis Questions
-
-Use these questions to structure the interpretation after the experimental evidence has been collected:
-
-1. Which congestion-control algorithms were tested, and how was each one verified?
-2. Were the topology, traffic workload and network conditions consistent between runs?
-3. How did measured throughput or goodput differ between runs?
-4. Did RTT, retransmissions or packet loss vary during the tests?
-5. Is there packet-level evidence that helps explain the observed differences?
-6. What limitations affect the comparison, such as capture completeness, run duration or measurement variability?
-
-A conclusion should distinguish measured evidence from possible explanations. Avoid claiming that an algorithm is universally superior based on a single laboratory run.
-
-## Evidence
-
-Add genuine evidence to the repository's `screenshots/` directory. Depending on what the laboratory actually produced, useful evidence may include:
-
-- The configuration showing the active congestion-control algorithm.
-- The traffic-generation procedure or test output.
-- Wireshark packet analysis supporting the interpretation.
-- Throughput or performance graphs generated from the test.
-- A comparison table containing the recorded measurements.
-
-Suggested filenames:
-
-- `congestion-control-configuration.png`
-- `congestion-control-test-output.png`
-- `congestion-control-throughput-comparison.png`
-- `congestion-control-packet-analysis.png`
-
-These filenames are suggestions only. Include only genuine evidence from the laboratory.
-
-## Limitations and Reproducibility
-
-A credible comparison should document the algorithm implementation and operating-system version, topology, bottleneck conditions, traffic workload, number of flows, run duration and measurement method.
-
-Results can vary with network conditions, host processing, TCP implementation and measurement limitations. State these constraints when interpreting the results.
-
-## Learning Outcomes
-
-This exercise develops an understanding of how TCP congestion control influences network performance. It also develops the ability to design a controlled comparison, collect relevant measurements and support conclusions with packet-level and performance evidence.
-
-## Academic Context
-
-**Subject:** Communication Protocols (49202)  
-**Degree:** Master of Engineering – Telecommunications  
-**Institution:** University of Technology Sydney (UTS)
+- *49202 Communication Protocols – Laboratory Notes: Laboratory 3*, 3 March 2021, Sections 4.1 “Basic functionality of iperf3” and 4.2 “Protocol Fight!”.
