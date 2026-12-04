@@ -1,40 +1,40 @@
 # Laboratory Figures and Experimental Evidence
 
-## Topology Figure
-
-### UTS Mininet OSPF topology
+## 1. Mininet OSPF Topology
 
 ![Simplified redraw of the supplied OSPF topology](lab-2-ospf-topology.svg)
 
-This is an original vector redraw based on the topology data in the supplied `lab_network_topology.pdf`. It shows the eight host-facing subnets, router ring, additional r1–r5 link and r9 NAT connection. It is a schematic redraw, not a screenshot of a running Mininet session.
+This is an original vector redraw based on the addressing and links in the supplied `lab_network_topology.pdf`. It is a topology schematic, not a screenshot of a running Mininet session.
 
-## Student-Generated Experimental Evidence
+## 2. Wireshark Packet Inspection — Lab 2 Handout Example
 
-The available subject files included course laboratory notes and a topology sheet, but no student-generated Wireshark capture file, Wireshark screenshot or `iperf3` run output was identified.
+![Redrawn Wireshark Frame 18 DNS response](lab2-wireshark-frame18.svg)
 
-The following evidence is therefore still outstanding:
+This vector figure is a redrawn representation of **Figure 2** in the supplied *49202 Communication Protocols – Laboratory Notes: Laboratory 2* (2 March 2023, handout page 7). The handout's Frame 18 example shows an Ethernet II / IPv4 / UDP packet carrying a DNS response. The displayed packet fields are copied from the course example; this is not a student-created capture.
 
-| Evidence | Relevant section | Current status |
+## 3. Wireshark Display-Filter Builder — Lab 2 Handout Example
+
+![Redrawn Wireshark display-filter expression editor](lab2-display-filter-expression.svg)
+
+This vector figure is a redrawn representation of **Figure 3** in the same Lab 2 handout (handout page 8). It illustrates selecting the TCP SYN flag field, the equality relation and boolean value 1 to construct `tcp.flags.syn == 1`. It documents the expression-builder example; it does not claim that this exact filter was used in a personal experiment.
+
+## 4. Student-Generated Experimental Evidence
+
+The available subject files include the UTS laboratory handouts and topology sheet. They do not include a student-generated `.pcap` / `.pcapng` file or student-run `iperf3` output.
+
+The following personal experiment evidence is not yet represented in this repository:
+
+| Evidence | Relevant section | Status |
 |---|---|---|
-| Wireshark capture showing packets from the Mininet lab | 01 / 02 | Not supplied |
-| Selected packet with Ethernet/IPv4/UDP/DNS details | 02 | Only the instructor's handout example is available |
-| Applied h3 display filter and matching packet list | 03 | Not supplied |
-| TCP data-stream throughput graph | 04 / 06 | Not supplied |
-| `iperf3` terminal output for Reno, Cubic and BBR | 05 / 06 | Not supplied |
-| UDP loss/jitter and competing-flow results | 05 / 06 | Not supplied |
+| Wireshark capture from the student's Mininet run | 01 / 02 | Not located in the available Library files |
+| Student screenshot of the actual packet list and protocol details | 02 | Not located |
+| Student screenshot of applied display filters and resulting packets | 03 | Not located |
+| TCP stream throughput graph from a student run | 04 / 06 | Not located |
+| `iperf3` terminal output for Reno, Cubic and BBR | 05 / 06 | Not located |
+| UDP loss/jitter and competing-flow results | 05 / 06 | Not located |
 
-## What Can Be Added from the Original Lab Work
+## 5. Provenance and Academic Integrity
 
-The most useful original files are:
+Course-handout figures are identified as handout examples and are redrawn here as vector illustrations for readability. They are not labelled as student-generated screenshots or experimental results.
 
-- Wireshark capture files (`.pcapng` or `.pcap`) from the UTS Mininet VM.
-- Screenshots of Wireshark packet details and display filters.
-- Terminal output from the actual `iperf3` runs.
-- Screenshots of the Wireshark I/O Graph or TCP Stream Graphs.
-- The student's recorded throughput, ping latency, jitter and packet-loss measurements.
-
-Before publishing, remove any credentials, tokens or unrelated personal information from screenshots and capture files. Keep the original capture if permitted by the university requirements.
-
-## Provenance
-
-Course-handout examples and the redrawn topology are labelled as such in the relevant README files. They are not presented as student-generated experimental evidence.
+Student-generated captures, screenshots and measurements should only be added when their original files are available and their contents can be verified. Do not publish credentials, tokens or unrelated sensitive information.
