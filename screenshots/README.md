@@ -1,52 +1,40 @@
-# Laboratory Screenshots and Evidence
+# Laboratory Figures and Experimental Evidence
 
-## Purpose
+## Topology Figure
 
-This directory stores genuine screenshots that support the Communication Protocols (49202) laboratory documentation.
+### UTS Mininet OSPF topology
 
-Screenshots should provide visual evidence of work actually performed in the UTS laboratory environment. They should be traceable to the relevant exercise and, where possible, to the original capture file or experiment record.
+![Simplified redraw of the supplied OSPF topology](lab-2-ospf-topology.svg)
 
-## Evidence Guidelines
+This is an original vector redraw based on the topology data in the supplied `lab_network_topology.pdf`. It shows the eight host-facing subnets, router ring, additional r1–r5 link and r9 NAT connection. It is a schematic redraw, not a screenshot of a running Mininet session.
 
-- Use screenshots captured from the actual laboratory work.
-- Do not create, edit or recreate images in a way that presents illustrative material as experimental evidence.
-- Remove or obscure credentials, tokens, personal information and unrelated sensitive data before publishing.
-- Keep the original capture files separately where permitted by university requirements.
-- Use clear filenames that identify the exercise and subject of the screenshot.
-- Add a short description and link to the screenshot from the relevant section README.
-- Ensure that packet values, measurements and conclusions shown in a screenshot agree with the written analysis.
+## Student-Generated Experimental Evidence
 
-## Suggested File Naming
+The available subject files included course laboratory notes and a topology sheet, but no student-generated Wireshark capture file, Wireshark screenshot or `iperf3` run output was identified.
 
-Use descriptive names, for example:
+The following evidence is therefore still outstanding:
 
-| Exercise | Suggested filename |
-|---|---|
-| Packet capture | `packet-capture-wireshark.png` |
-| Protocol inspection | `protocol-inspection-ipv4.png` |
-| Display filters | `display-filter-dns.png` |
-| TCP stream analysis | `tcp-stream-follow.png` |
-| Throughput analysis | `throughput-io-graph.png` |
-| Congestion control | `congestion-control-comparison.png` |
+| Evidence | Relevant section | Current status |
+|---|---|---|
+| Wireshark capture showing packets from the Mininet lab | 01 / 02 | Not supplied |
+| Selected packet with Ethernet/IPv4/UDP/DNS details | 02 | Only the instructor's handout example is available |
+| Applied h3 display filter and matching packet list | 03 | Not supplied |
+| TCP data-stream throughput graph | 04 / 06 | Not supplied |
+| `iperf3` terminal output for Reno, Cubic and BBR | 05 / 06 | Not supplied |
+| UDP loss/jitter and competing-flow results | 05 / 06 | Not supplied |
 
-These names are examples only. Add a file only when the corresponding screenshot exists and has been checked.
+## What Can Be Added from the Original Lab Work
 
-## Referencing Screenshots
+The most useful original files are:
 
-From a laboratory folder README, reference an image using a relative path such as:
+- Wireshark capture files (`.pcapng` or `.pcap`) from the UTS Mininet VM.
+- Screenshots of Wireshark packet details and display filters.
+- Terminal output from the actual `iperf3` runs.
+- Screenshots of the Wireshark I/O Graph or TCP Stream Graphs.
+- The student's recorded throughput, ping latency, jitter and packet-loss measurements.
 
-`![Wireshark packet capture](../screenshots/packet-capture-wireshark.png)`
+Before publishing, remove any credentials, tokens or unrelated personal information from screenshots and capture files. Keep the original capture if permitted by the university requirements.
 
-Replace the filename and caption with the actual screenshot details. Do not add broken image references before uploading the corresponding file.
+## Provenance
 
-## Evidence Register
-
-Use this table to keep track of evidence as it is added:
-
-| Filename | Related exercise | What it demonstrates | Verified |
-|---|---|---|---|
-| To be added | To be recorded | To be described | Pending |
-
-## Academic Integrity
-
-This directory is intended to preserve supporting evidence, not to imply that an experiment was performed when it was not. Screenshots and other evidence must represent the actual laboratory work and must not be used to fabricate packet observations, measurements or results.
+Course-handout examples and the redrawn topology are labelled as such in the relevant README files. They are not presented as student-generated experimental evidence.
