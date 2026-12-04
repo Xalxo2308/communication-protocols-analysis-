@@ -8,9 +8,9 @@ The supplied topology contains eight hosts (h1–h8), eight core routers (r1–r
 
 ## 2. OSPF Topology
 
-![Supplied Mininet OSPF topology](../screenshots/lab-ospf-topology.png)
+[Open the supplied Mininet OSPF topology diagram (PDF)](../screenshots/lab_network_topology.pdf)
 
-The image is taken from the separate `lab_network_topology.pdf` supplied with the subject. The addressing table below follows that topology sheet. A separate, older topology illustration appears in the 2021 Lab 3 notes; its NAT-gateway address differs, so the two revisions should not be combined.
+The diagram is the separate `lab_network_topology.pdf` supplied with the subject. The addressing table below follows that topology sheet. A separate, older topology illustration appears in the 2021 Lab 3 notes; its NAT-gateway address differs, so the two revisions should not be combined.
 
 ### Host-facing interfaces
 
@@ -128,4 +128,4 @@ No student-generated `.pcap` or `.pcapng` file was identified among the files su
 
 - *49202 Communication Protocols – Virtual Laboratory Overview & Instructions*, 17 February 2025, VM setup section.
 - *49202 Communication Protocols – Laboratory Notes: Laboratory 2*, 2 March 2023, setup and Wireshark sections (printed pages 3–7).
-- `lab_network_topology.pdf`, OSPF topology diagram.
+- [`lab_network_topology.pdf`](../screenshots/lab_network_topology.pdf), supplied OSPF topology diagram.
