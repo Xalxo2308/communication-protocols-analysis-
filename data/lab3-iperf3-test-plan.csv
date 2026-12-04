@@ -1,0 +1,13 @@
+source_document,experiment,client,server_or_peer,protocol,command_or_test_definition,documented_parameters,measurements_requested
+labnotes3.pdf,Baseline server,,h4,TCP,"iperf3 -s","Start server on h4","Server readiness"
+labnotes3.pdf,Latency monitor,h1,h5,ICMP,"ping h5","Continuous ping while traffic is running","Ping latency"
+labnotes3.pdf,TCP Reno baseline,h1,h4,TCP,"iperf3 -c h4 -t 30 -O 5 -C reno -Z","30 s test; omit first 5 s from summary; Reno; zero-copy","Sender and receiver throughput; run-to-run variation; ping latency"
+labnotes3.pdf,TCP Cubic comparison,h1,h4,TCP,"iperf3 -c h4 -t 30 -O 5 -C cubic -Z","Same baseline parameters; Cubic variant","Throughput and TCP stream behaviour"
+labnotes3.pdf,TCP BBR comparison,h1,h4,TCP,"iperf3 -c h4 -t 30 -O 5 -C bbr -Z","Same baseline parameters; BBR variant","Throughput and TCP stream behaviour"
+labnotes3.pdf,TCP stream inspection,h1,h4,TCP,"tcp.stream eq 1","Handout identifies stream 0 as iperf3 control connection and stream 1 as data stream in its example","TCP throughput graph; slow-start behaviour"
+labnotes3.pdf,UDP default-rate test,h1,h4,UDP,"iperf3 -u -c h4 -t 30 -Z","30 s; default target rate stated as 1 Mb/s","Client/server bitrate; packet loss; ping latency"
+labnotes3.pdf,UDP 10 Mb/s test,h1,h4,UDP,"iperf3 -u -c h4 -t 30 -Z -b 10M","30 s; offered rate 10 Mb/s","Client/server bitrate; packet loss; ping latency"
+labnotes3.pdf,UDP load series,h1,h4,UDP,"iperf3 -u -c h4 -t 30 -Z -b <rate>","Increase offered load in 10 Mb/s steps up to 100 Mb/s","Point where client/server rates diverge; packet loss; ping latency"
+labnotes3.pdf,Long competing TCP flow,h2,h5,TCP,"Command line not specified in the handout excerpt","Long flow; approximately 1000 s; server on h5","Effect of competing UDP and TCP flows"
+labnotes3.pdf,Protocol Fight UDP load,h1,h4,UDP,"Use the UDP test command with -b 10M, then increase rate","Increase in 10 Mb/s steps up to 100 Mb/s while the h2-to-h5 TCP flow runs","Effect on TCP flow; packet loss"
+labnotes3.pdf,Competing TCP algorithms,h2-to-h5 and h1-to-h4,Shared path,TCP,"Compare the two flows using Reno/Reno; Cubic/Cubic; BBR/BBR; Reno/Cubic; Reno/BBR; Cubic/BBR","Same-algorithm and mixed-algorithm pairs","Relative throughput and bandwidth sharing"
