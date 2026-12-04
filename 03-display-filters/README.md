@@ -2,15 +2,15 @@
 
 ## 1. Purpose
 
-The Lab 2 exercise uses Wireshark display filters to reduce a busy packet list to traffic relevant to a particular host or protocol. A display filter changes which captured packets are shown; it does not remove packets from the saved capture.
+The Lab 2 exercise uses Wireshark display filters to focus on packets relevant to a particular host or protocol. A display filter changes which captured packets are shown; it does not remove packets from the saved capture.
 
-## 2. Filters Specified in the Course Notes
+## 2. Host and Protocol Filters in the Lab Notes
 
-The Lab 2 notes give the following exact expressions and examples:
+The Lab 2 notes give these expressions:
 
-| Expression | Purpose described in the notes |
+| Display filter | Purpose described in the notes |
 |---|---|
-| `ip.addr == 10.0.3.1` | Show packets whose source or destination IPv4 address is h3 (10.0.3.1) |
+| `ip.addr == 10.0.3.1` | Show packets whose source or destination address is h3 |
 | `ip.src == 10.0.3.1` | Show packets originating from h3 |
 | `(ip.addr == 10.0.3.1) || ospf` | Show packets involving h3 or packets decoded as OSPF |
 | `arp` | Show ARP packets |
@@ -18,11 +18,11 @@ The Lab 2 notes give the following exact expressions and examples:
 | `udp` | Show UDP packets |
 | `icmp` | Show ICMP packets |
 
-The h3 address used in these expressions matches the host-facing address shown in the supplied topology sheet.
+The address 10.0.3.1 is the h3 host address in the supplied OSPF topology.
 
-## 3. Filter Operators in the Notes
+## 3. Operators
 
-The lab handout identifies these operators:
+The lab handout identifies the following operators:
 
 | Operator | Meaning |
 |---|---|
@@ -31,34 +31,34 @@ The lab handout identifies these operators:
 | `||` | Logical OR |
 | Parentheses `()` | Group expressions |
 
-For example, `(ip.addr == 10.0.3.1) || ospf` combines an IP-address condition with an OSPF protocol condition.
-
 ## 4. Wireshark Expression Builder
 
-![Redrawn Wireshark display-filter expression builder](../screenshots/lab2-display-filter-expression.svg)
+The original figure below is **Figure 3** from the supplied Lab 2 notes (printed page 8). The selected field is `tcp.flags.syn`, the relation is `==`, and the Boolean value is `1`.
 
-Figure 3 in the supplied Lab 2 notes demonstrates the expression builder. The selected field is `tcp.flags.syn`, the relation is `==`, and the boolean value is `1`, resulting in:
+![Wireshark display-filter expression editor from UTS Lab 2](../screenshots/lab2-display-filter-editor.png)
+
+The resulting expression shown in the figure is:
 
 ```text
 tcp.flags.syn == 1
 ```
 
-This is the filter-builder example shown in the course handout. It is separate from the host and protocol filter expressions listed above.
+This is the expression-builder example from the course handout. It is separate from the h3 and protocol filters listed earlier.
 
 ## 5. Applying a Display Filter
 
-The Lab 2 notes specify entering the expression in the display-filter field and pressing **Enter** to apply it. The packet list then shows only packets matching the expression. The **Expression...** editor can be used to select field names, relations and values when constructing a filter.
+The lab notes specify entering the expression in Wireshark's display-filter field and pressing **Enter**. The packet list then shows packets matching the expression. The **Expression...** editor can be used to select a field name, relation and value.
 
-## 6. Relationship to the Capture
+A valid filter can return no packets if the selected capture contains no matching traffic.
 
-The filter `ip.addr == 10.0.3.1` is scoped to host h3 in the provided topology. It is useful when examining traffic to or from that host while other devices are communicating in the emulated network.
+## 6. Filter Data
 
-A filter returning no packets does not necessarily mean the filter is invalid; the selected capture may simply contain no packets matching its conditions.
+The expressions above are recorded in [lab2-display-filters.csv](../data/lab2-display-filters.csv), with each filter's purpose and source noted.
 
-## 7. Evidence Status
+## 7. Student Evidence
 
-The expressions and builder example above are taken from the supplied Lab 2 instructions. A student-specific filtered packet list or screenshot has not yet been identified in the available files. No claim is made that every listed filter was applied in the student's own capture.
+The displayed expression-editor screenshot is the example supplied in the UTS handout. A separate screenshot of a filter applied to a student-run capture was not included in the available uploads.
 
 ## Source
 
-- *49202 Communication Protocols – Laboratory Notes: Laboratory 2*, 2 March 2023, Section 3.2, “Display Filtering”, and Figure 3 (handout page 8).
+- *49202 Communication Protocols – Laboratory Notes: Laboratory 2*, 2 March 2023, Section 3.2, “Display Filtering”, and Figure 3 (printed page 8).
