@@ -33,20 +33,32 @@ The lab handout identifies these operators:
 
 For example, `(ip.addr == 10.0.3.1) || ospf` combines an IP-address condition with an OSPF protocol condition.
 
-## 4. Applying a Display Filter
+## 4. Wireshark Expression Builder
 
-The Lab 2 notes specify entering the expression in the display-filter field and pressing **Enter** to apply it. The packet list then shows only packets matching the expression. The notes also describe Wireshark's **Expression...** editor, which can be used to select field names, relations and values when constructing a filter.
+![Redrawn Wireshark display-filter expression builder](../screenshots/lab2-display-filter-expression.svg)
 
-## 5. Relationship to the Capture
+Figure 3 in the supplied Lab 2 notes demonstrates the expression builder. The selected field is `tcp.flags.syn`, the relation is `==`, and the boolean value is `1`, resulting in:
+
+```text
+tcp.flags.syn == 1
+```
+
+This is the filter-builder example shown in the course handout. It is separate from the host and protocol filter expressions listed above.
+
+## 5. Applying a Display Filter
+
+The Lab 2 notes specify entering the expression in the display-filter field and pressing **Enter** to apply it. The packet list then shows only packets matching the expression. The **Expression...** editor can be used to select field names, relations and values when constructing a filter.
+
+## 6. Relationship to the Capture
 
 The filter `ip.addr == 10.0.3.1` is scoped to host h3 in the provided topology. It is useful when examining traffic to or from that host while other devices are communicating in the emulated network.
 
 A filter returning no packets does not necessarily mean the filter is invalid; the selected capture may simply contain no packets matching its conditions.
 
-## 6. Evidence Status
+## 7. Evidence Status
 
-The expressions above are taken from the supplied Lab 2 instructions. A student-specific filtered packet list or screenshot has not yet been identified in the available files. No claim is made that every listed filter was applied in the student's own capture.
+The expressions and builder example above are taken from the supplied Lab 2 instructions. A student-specific filtered packet list or screenshot has not yet been identified in the available files. No claim is made that every listed filter was applied in the student's own capture.
 
 ## Source
 
-- *49202 Communication Protocols – Laboratory Notes: Laboratory 2*, 2 March 2023, Section 3.2, “Display Filtering”.
+- *49202 Communication Protocols – Laboratory Notes: Laboratory 2*, 2 March 2023, Section 3.2, “Display Filtering”, and Figure 3 (handout page 8).
