@@ -33,9 +33,9 @@ The lab handout identifies the following operators:
 
 ## 4. Wireshark Expression Builder
 
-The original figure below is **Figure 3** from the supplied Lab 2 notes (printed page 8). The selected field is `tcp.flags.syn`, the relation is `==`, and the Boolean value is `1`.
+The renamed screenshot below is **Figure 3** from the supplied Lab 2 notes (printed page 8). The selected field is `tcp.flags.syn`, the relation is `==`, and the Boolean value is `1`.
 
-![Wireshark display-filter expression editor from UTS Lab 2](../screenshots/lab2-display-filter-editor.png)
+![Wireshark filter expression editor](../screenshots/Wireshark%20filter%20expression%20editor.png)
 
 The resulting expression shown in the figure is:
 
