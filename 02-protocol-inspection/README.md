@@ -1,156 +1,99 @@
-# Protocol Inspection Using Wireshark
+# Protocol Inspection in Wireshark
 
-## Overview
+## 1. Laboratory Context
 
-This section documents protocol inspection activities for the Communication Protocols (49202) laboratory work undertaken as part of the Master of Engineering (Telecommunications) program at the University of Technology Sydney (UTS).
+Lab 2 of Communication Protocols (49202) asks students to capture network traffic in the Mininet OSPF topology and inspect Protocol Data Units (PDUs) using Wireshark.
 
-Wireshark provides a packet-level view of network communication. During protocol inspection, a selected packet can be examined through its protocol layers and individual header fields. This helps explain how information is structured as it moves through the network stack.
+The packet details pane exposes the encapsulated protocol layers and the fields within each layer. Selecting a decoded field also highlights the corresponding bytes in the packet-bytes pane.
 
-This page provides a framework for recording the protocols and fields examined in the laboratory. Actual packet values and observations should be added only after checking the original capture files or laboratory screenshots.
+## 2. Packet Structure Examined
 
-## Objectives
+The protocol stack illustrated in the course material includes:
 
-- Identify protocol layers in captured network packets.
-- Inspect packet headers and their fields in Wireshark.
-- Understand the roles of Ethernet, IPv4, UDP and DNS.
-- Relate individual header fields to the function of each protocol.
-- Record packet-level observations accurately and reproducibly.
-
-## Tools
-
-| Tool | Purpose |
-|---|---|
-| Wireshark | Decode and inspect packet protocols and fields |
-| Mininet | Provide the emulated network environment used for traffic generation |
-
-## Protocols in Scope
-
-The protocol inspection scope covers the following protocols:
-
-| Protocol | Layer / role | What to examine |
+| Layer | Protocol | Fields of interest |
 |---|---|---|
-| Ethernet II | Data link | Source and destination MAC addresses; EtherType |
-| IPv4 | Network | Source and destination IP addresses; TTL; protocol identifier; other IPv4 header fields |
-| UDP | Transport | Source and destination ports; length; checksum |
-| DNS | Application | Query name, query type, transaction information and response details, where present |
+| Data link | Ethernet II | Source MAC, destination MAC, EtherType |
+| Network | IPv4 | Source/destination IP, header length, total length, TTL, protocol |
+| Transport | UDP | Source port, destination port, length, checksum |
+| Application | DNS | Transaction information, query name, query type and response data |
 
-The protocols shown above describe the inspection topics. The presence of a particular protocol in an individual capture must be confirmed from that capture.
+The highest-layer protocol shown in the Wireshark packet list does not mean that lower-layer headers are absent. For example, the DNS packet described below is encapsulated in UDP, IPv4 and Ethernet II.
 
-## Wireshark Inspection Workflow
+## 3. Worked Packet Example from the UTS Lab 2 Notes
 
-### 1. Open the capture
+The supplied Lab 2 notes describe **Frame 18** in their illustrative Wireshark capture as a DNS response.
 
-Open the relevant `.pcap` or `.pcapng` file in Wireshark. Confirm that the selected file belongs to the laboratory exercise being documented.
+| Layer | Field | Handout value |
+|---|---|---|
+| Ethernet II | Destination MAC | 52:c4:44:86:73:c6 |
+| IPv4 | Source address | 10.1.9.254 |
+| IPv4 | Destination address | 10.0.6.1 |
+| UDP | Source port | 53 |
+| UDP | Destination port | 33295 |
+| DNS | Message type | Response |
+| DNS | Referenced query name | locationservices.mozilla.com |
 
-### 2. Select a packet
+The notes further show the UDP source-port field as hexadecimal `0x0035`. The field is 2 bytes (16 bits), and `0x0035` is decimal 53.
 
-Select a packet in the packet list pane. Use the packet details pane to expand the decoded protocol layers and inspect their fields.
+**Important:** These values are transcribed from the instructor's example in the supplied Lab 2 document. They are reference data from the handout, not measured results or an original capture produced for this repository.
 
-### 3. Inspect the protocol layers
+## 4. How the Packet Was Interpreted in the Lab Notes
 
-Read the packet details from the link layer towards the application layer where those layers are present. Expand each protocol section to view its decoded header fields.
+The worked packet demonstrates this encapsulation:
 
-### 4. Correlate fields with packet bytes
+```text
+Ethernet II
+└── IPv4: 10.1.9.254 → 10.0.6.1
+    └── UDP: source port 53 → destination port 33295
+        └── DNS response
+            └── locationservices.mozilla.com
+```
 
-Where necessary, use the packet bytes pane to relate the decoded field to the underlying bytes. Do not infer a field value from its position alone; use Wireshark's decoded field selection and confirm the displayed value.
+The source port 53 indicates DNS traffic using the standard DNS service port. The destination port 33295 is the client-side UDP port in this example. The DNS response is the application-layer content carried by the UDP datagram.
 
-### 5. Record observations
+## 5. Reading the Three Wireshark Panes
 
-Record the packet number, protocol, relevant field names and displayed values. Include the capture filename so that another reader can identify the source of the observation.
+The course notes describe the Wireshark layout as follows:
 
-## Protocol Field Reference
+| Pane | Information shown | Use in protocol inspection |
+|---|---|---|
+| Packet list | Frame number, time, source, destination, protocol, length and summary | Select the packet of interest |
+| Packet details | Decoded protocol layers and their fields | Expand Ethernet, IPv4, UDP and DNS |
+| Packet bytes | Hexadecimal and ASCII representations | Correlate a selected field with its raw bytes |
 
-The following tables identify useful fields to examine. They are a reference for inspection, not a record of measured values from the laboratory.
+Selecting a field in the packet details pane highlights its location in the packet bytes pane. The status area reports the field size; the Lab 2 example uses this to identify the UDP source-port field as 2 bytes.
+
+## 6. Protocol Field Interpretation
 
 ### Ethernet II
 
-| Field | Meaning |
-|---|---|
-| Destination address | MAC address of the intended receiving interface on the local Ethernet link |
-| Source address | MAC address of the transmitting interface |
-| Type | Identifies the payload protocol carried by the Ethernet frame |
+- **Destination address:** MAC address of the receiving interface on the local Ethernet link.
+- **Source address:** MAC address of the transmitting interface.
+- **Type:** Indicates the payload protocol carried by the Ethernet frame.
 
 ### IPv4
 
-| Field | Meaning |
-|---|---|
-| Version | IP version indicated by the header |
-| Header length | Length of the IPv4 header |
-| Total length | Length of the complete IPv4 packet |
-| Identification | Value used to identify fragments belonging to the same original packet |
-| Flags and fragment offset | Fragmentation-related information |
-| Time to Live (TTL) | Hop limit for the IPv4 packet |
-| Protocol | Identifies the transport or next-level protocol carried in the payload |
-| Header checksum | Error-detection value for the IPv4 header |
-| Source address | IPv4 address of the packet source |
-| Destination address | IPv4 address of the packet destination |
+- **Source and destination:** Identify the IPv4 endpoints.
+- **TTL:** Limits the number of router hops a packet can traverse.
+- **Protocol:** Identifies the encapsulated next-layer protocol, such as UDP or TCP.
+- **Total length:** Gives the size of the IPv4 packet.
 
 ### UDP
 
-| Field | Meaning |
-|---|---|
-| Source port | Port number associated with the sending application endpoint |
-| Destination port | Port number associated with the receiving application endpoint |
-| Length | Length of the UDP header and payload |
-| Checksum | Error-detection value for the UDP header and payload, subject to IPv4/IPv6 rules |
+- **Source port and destination port:** Identify the UDP endpoints.
+- **Length:** Includes the UDP header and UDP payload.
+- **Checksum:** Provides error detection as defined by the protocol.
 
 ### DNS
 
-| Field | Meaning |
-|---|---|
-| Transaction ID | Identifier used to associate a DNS response with a query |
-| Flags | DNS message control and status flags |
-| Questions | Number of questions in the DNS message |
-| Query name | Domain name being queried |
-| Query type | Type of DNS information requested |
-| Answers | Number of answer records in the DNS message |
-| Response code | Status indicated by the DNS response |
+- **Transaction ID:** Helps associate a response with its query.
+- **Query name and type:** Identify the name and record type being requested.
+- **Response information:** Contains the DNS answer or status information, where present.
 
-Not every DNS packet contains all of these fields in the same form. Inspect the decoded message type and its available sections before recording an observation.
+## 7. Student Evidence Status
 
-## Laboratory Observation Record
+The supplied handout provides one worked DNS packet example. No separate student-created `.pcap` / `.pcapng` capture or personal Wireshark screenshot was identified in the available files. Student-specific packet observations should be added only after the original capture is available.
 
-Complete this table using values from the actual capture:
+## Source
 
-| Item | Observation |
-|---|---|
-| Capture filename | To be recorded |
-| Packet number | To be recorded |
-| Protocol identified | To be recorded |
-| Relevant header fields | To be recorded |
-| Displayed field values | To be recorded from Wireshark |
-| Interpretation | To be written from the inspected packet |
-
-Add further rows for each packet or protocol examined. Do not insert example values as though they were laboratory results.
-
-## Evidence
-
-Store verified screenshots in the repository's central `screenshots/` directory. Useful evidence may include:
-
-- A selected packet showing its expanded Ethernet II and IPv4 details.
-- A selected UDP packet showing its transport-layer fields.
-- A DNS query or response showing the decoded DNS details, if present in the capture.
-- The packet bytes pane when it is needed to support a field-level explanation.
-
-Use filenames that identify the exercise and protocol, for example:
-
-- `protocol-inspection-ethernet.png`
-- `protocol-inspection-ipv4.png`
-- `protocol-inspection-udp.png`
-- `protocol-inspection-dns.png`
-
-These are suggested filenames only; create and add the screenshots when the corresponding genuine evidence is available.
-
-## Scope Boundaries
-
-This section focuses on identifying protocols and understanding their header fields. Wireshark display-filter techniques are documented in `../03-display-filters/`. TCP stream analysis and performance measurements are documented in their respective sections.
-
-## Learning Outcomes
-
-This exercise develops practical understanding of protocol encapsulation and packet structure. Inspecting decoded headers helps connect protocol theory with the information carried in real network packets and provides a basis for further traffic analysis.
-
-## Academic Context
-
-**Subject:** Communication Protocols (49202)  
-**Degree:** Master of Engineering – Telecommunications  
-**Institution:** University of Technology Sydney (UTS)
+- *49202 Communication Protocols – Laboratory Notes: Laboratory 2*, 2 March 2023, Wireshark PDU inspection section and Figure 2.
