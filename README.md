@@ -30,9 +30,7 @@ The UTS virtual-laboratory notes describe VMware-based setup for Intel systems a
 
 ## Network Topology
 
-The image below is the topology diagram supplied with the laboratory materials. It shows hosts h1–h8, routers r1–r8, the additional r1–r5 link and the NAT gateway r9.
-
-![UTS Mininet OSPF network topology](screenshots/lab-ospf-topology.png)
+The supplied OSPF network topology is available as a [PDF diagram](screenshots/lab_network_topology.pdf). It shows hosts h1–h8, routers r1–r8, the additional r1–r5 link and the NAT gateway r9.
 
 ## Structured Data
 
@@ -47,7 +45,7 @@ The source and status of each item are recorded in [data/README.md](data/README.
 
 ## Figures and Evidence
 
-The `screenshots/` directory contains selected figures extracted from the supplied UTS laboratory materials, including the Wireshark packet-inspection example and display-filter editor. Their source and page references are listed in [screenshots/README.md](screenshots/README.md).
+The [screenshots directory](screenshots/README.md) documents the supplied Wireshark packet-inspection screenshot, the renamed Wireshark display-filter editor image, and the OSPF topology PDF. Their source and page references are recorded alongside the files.
 
 The repository does not currently include a student-generated packet capture, personal `iperf3` terminal output or measured throughput/latency results. Those values are not inferred from the lab instructions.
 
@@ -58,7 +56,7 @@ The repository documentation is based on these supplied subject materials:
 - *49202 Communication Protocols – Virtual Laboratory Overview & Instructions*, 17 February 2025.
 - *49202 Communication Protocols – Laboratory Notes: Laboratory 2*, 2 March 2023.
 - *49202 Communication Protocols – Laboratory Notes: Laboratory 3*, 3 March 2021.
-- `lab_network_topology.pdf`, supplied OSPF network topology diagram.
+- [`lab_network_topology.pdf`](screenshots/lab_network_topology.pdf), supplied OSPF network topology diagram.
 
 Only selected figures and factual details needed to explain the laboratory work are included here. The full course handouts are not reproduced in this repository.
 
