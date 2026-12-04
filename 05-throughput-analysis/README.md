@@ -1,159 +1,101 @@
-# Network Throughput Analysis
+# Network Throughput Analysis — Lab 2 and Lab 3
 
-## Overview
+## 1. Laboratory Context
 
-This section documents the network throughput analysis component of the Communication Protocols (49202) laboratory work undertaken as part of the Master of Engineering (Telecommunications) program at the University of Technology Sydney (UTS).
+The subject notes describe two complementary ways to examine network performance:
 
-Throughput analysis examines how much data is transferred over a defined period. Wireshark can be used to inspect packet timing, packet lengths and traffic statistics, while a controlled Mininet environment can provide a repeatable setting for network experiments.
+- Wireshark statistics and graphs, including I/O Graphs and TCP stream graphs.
+- `iperf3`, which generates test traffic and reports throughput from sender and receiver perspectives.
 
-This page sets out the measurement approach and record templates. No throughput values or experimental conclusions are asserted here; those must be added from the actual laboratory measurements.
+The lab exercises ask students to measure, repeat and compare performance. The source notes do not contain the student's own numeric throughput results, so no measured Mbps values are stated here.
 
-## Objectives
+## 2. Wireshark Performance Tools in Lab 2
 
-- Understand throughput and related performance metrics.
-- Identify the traffic flow and measurement interval being analysed.
-- Use Wireshark statistics and I/O graphs to examine traffic over time.
-- Calculate throughput from a clearly defined byte count and time interval.
-- Distinguish link/network traffic volume from application-level useful data.
-- Document measurement conditions and limitations.
+The Lab 2 notes describe these Wireshark functions:
 
-## Tools and Environment
-
-| Tool | Purpose |
+| Wireshark menu | Information examined |
 |---|---|
-| Wireshark | Inspect packet lengths, timestamps, conversations and traffic graphs |
-| Mininet | Emulate the network environment used for traffic experiments |
-| VMware | Virtualised laboratory environment, where applicable |
+| **Statistics → I/O Graph** | I/O throughput as a function of time; graph units can be changed, for example to bytes per second |
+| **Statistics → Flow Graph** | Packet exchanges between hosts |
+| **Statistics → TCP Stream Graphs** | TCP sequence number, round-trip time, window size or throughput as a function of time |
 
-## Key Performance Metrics
+The handout describes the I/O Graph as a way to plot traffic over time and compare traffic behaviour with the relevant capture interval.
 
-| Metric | Description |
+## 3. Lab 3 Throughput Test
+
+The Lab 3 baseline uses h1 as the `iperf3` client and h4 as the server.
+
+On h4:
+
+```bash
+iperf3 -s
+```
+
+On h1, the handout specifies:
+
+```bash
+iperf3 -c h4 -t 30 -O 5 -C reno -Z
+```
+
+The run is configured for 30 seconds, excludes the initial 5 seconds from the reported statistics, selects Reno and requests zero-copy transfer. The notes state that the output reports total throughput from the sender and receiver perspectives.
+
+The exercise asks students to repeat the test, record average throughput for each run, examine variation within and between runs, and consider the impact on ping latency.
+
+## 4. Throughput and Related Metrics
+
+| Metric | Meaning in the experiment |
 |---|---|
-| Throughput | Amount of data transferred over a defined interval, usually expressed in bits per second |
-| Goodput | Rate of useful application data delivered, excluding protocol overhead and retransmitted data |
-| Latency | Time taken for data to travel between endpoints or for a defined exchange |
-| Round-trip time (RTT) | Time for a packet to travel to the remote endpoint and for a response to return |
-| Packet loss | Packets that fail to reach the intended destination, as established by the measurement method |
+| Sender throughput | Data-transfer rate reported at the sending endpoint |
+| Receiver throughput | Data-transfer rate reported at the receiving endpoint |
+| Average throughput | Mean of the measured run values, calculated using the same reporting basis |
+| Ping latency | Round-trip delay observed by the ICMP ping process |
+| UDP packet loss | Proportion of transmitted UDP datagrams not received |
+| UDP jitter | Variation in packet arrival timing reported by the test |
 
-Throughput and goodput are not interchangeable. The measurement layer and byte-counting method must be stated.
+The sender and receiver rates may differ, particularly when loss or congestion affects the traffic. The reason for any difference must be established from the actual run output and capture rather than assumed.
 
-## Throughput Calculation
+## 5. UDP Throughput Exercise
 
-For a defined interval:
+The Lab 3 notes specify a UDP test using the default target bandwidth:
 
-`Throughput (bits/s) = (Bytes transferred × 8) / Elapsed time (s)`
+```bash
+iperf3 -u -c h4 -t 30 -Z
+```
 
-For example, the calculation requires two measured inputs: the number of bytes counted at the chosen protocol layer and the elapsed time over which those bytes were transferred. Do not insert estimated values into the laboratory results.
+The notes state that the default UDP target bandwidth is **1 Mb/s**. The exercise then increases offered load, with this example command:
 
-For a rate in megabits per second using decimal units:
+```bash
+iperf3 -u -c h4 -t 30 -Z -b 10M
+```
 
-`Throughput (Mb/s) = Throughput (bits/s) / 1,000,000`
+The exercise asks students to increase the offered bandwidth until packet loss appears, compare client-side and server-side bitrates, and observe ping latency as the offered load increases.
 
-State whether the byte count represents complete frames, IP packets, TCP payload or application data. Different layers include different amounts of protocol overhead.
+## 6. Measurement Definitions
 
-## Wireshark Analysis Workflow
+For a capture-based calculation where the byte count and time interval are known:
 
-### 1. Select the traffic of interest
+```text
+Throughput (bit/s) = (bytes transferred × 8) / elapsed time (s)
+```
 
-Open the relevant capture and identify the source and destination endpoints or the TCP stream being measured. Use a display filter where needed to isolate the flow.
+The measurement must state what bytes were counted (for example, frame bytes, IP packet bytes or TCP payload bytes) and the start/end rule used for the interval. This calculated rate should not be mixed with `iperf3`'s application-level summary without explaining the measurement basis.
 
-### 2. Define the measurement interval
+## 7. Results Status
 
-Identify the start and end of the transfer. Use packet timestamps and a consistent rule for selecting the first and last relevant packets.
+The lab handout provides the test setup and asks for repeated measurements, but the actual `iperf3` terminal output, ping output and Wireshark performance graph from the student's runs were not present in the available files.
 
-### 3. Inspect traffic statistics
-
-Use Wireshark statistics, such as **Statistics → Conversations** and **Statistics → I/O Graphs**, to examine traffic volume and behaviour over time.
-
-### 4. Configure the I/O graph
-
-Choose the appropriate display filter, time interval and axis units for the intended analysis. Record the graph configuration, including whether the graph represents packets, bytes or bits per interval.
-
-### 5. Calculate and check the rate
-
-Use the byte count and elapsed time that correspond to the stated measurement layer and interval. Check that the calculation is consistent with the graph and the capture boundaries.
-
-### 6. Record limitations
-
-Note whether the capture began after traffic started, ended before the transfer completed, or may have missed packets. These conditions can affect the calculated rate.
-
-## Useful Display Filters
-
-| Purpose | Example filter |
+| Required result | Status |
 |---|---|
-| Show TCP traffic | `tcp` |
-| Show TCP data segments with payload | `tcp.len > 0` |
-| Show UDP traffic | `udp` |
-| Show packets larger than a selected frame length | `frame.len > 1000` |
-| Select a specific TCP stream | `tcp.stream eq 0` |
+| Reno sender/receiver throughput | Original run output needed |
+| Average across repeated Reno runs | Run data needed |
+| Ping latency during transfer | Ping output needed |
+| UDP 1 Mb/s loss/jitter | UDP run output needed |
+| UDP higher-load bitrate/loss | Run output needed |
+| Wireshark I/O Graph | Student screenshot or capture needed |
 
-The stream number and numerical thresholds above are illustrative. Use values appropriate to the actual capture and document why each filter was chosen.
+No fabricated values or comparison conclusions are included.
 
-## Measurement Record
+## Source
 
-Complete this table for each actual throughput test:
-
-| Item | Laboratory record |
-|---|---|
-| Capture filename | To be recorded |
-| Test description | To be recorded |
-| Source and destination | To be recorded |
-| Protocol or stream | To be recorded |
-| Measurement layer | To be specified |
-| Start time | To be recorded from capture |
-| End time | To be recorded from capture |
-| Elapsed time | To be calculated |
-| Bytes counted | To be measured |
-| Calculated throughput | To be calculated |
-| Graph interval and units | To be recorded |
-| Limitations | To be documented |
-
-## Comparing Measurements
-
-When comparing multiple runs, keep the test conditions consistent or explicitly record the differences. Relevant conditions may include:
-
-- Network topology and link capacity.
-- Traffic direction and endpoints.
-- Transfer size and duration.
-- Number of concurrent flows.
-- Network delay and packet-loss settings, if configured.
-- TCP congestion-control algorithm, where applicable.
-- Measurement interval and protocol layer.
-
-A comparison is only meaningful when the measurement method and test conditions are understood.
-
-## Evidence
-
-Add genuine laboratory evidence to the repository's `screenshots/` directory. Suitable evidence may include:
-
-- Wireshark I/O Graphs with visible filter and axis settings.
-- Conversation statistics for the measured endpoints.
-- Packet timestamps supporting the measurement interval.
-- A calculation table based on recorded capture values.
-
-Suggested filenames:
-
-- `throughput-io-graph.png`
-- `throughput-conversation-statistics.png`
-- `throughput-measurement-record.png`
-
-Do not create screenshots or numerical results to fill gaps in the evidence.
-
-## Interpretation Considerations
-
-- A short capture may not represent steady-state performance.
-- A capture that starts late or stops early may omit part of the transfer.
-- Link-layer frame bytes, IP packet bytes and TCP payload bytes produce different throughput measures.
-- Retransmissions and protocol overhead affect the relationship between throughput and goodput.
-- Capturing traffic on a busy or overloaded host can affect capture completeness.
-- The measurement interval and units must be stated alongside every reported result.
-
-## Learning Outcomes
-
-This exercise develops the ability to measure and interpret data-transfer rates from packet captures. It also reinforces the importance of defining measurement boundaries, accounting for protocol overhead and comparing results under controlled conditions.
-
-## Academic Context
-
-**Subject:** Communication Protocols (49202)  
-**Degree:** Master of Engineering – Telecommunications  
-**Institution:** University of Technology Sydney (UTS)
+- *49202 Communication Protocols – Laboratory Notes: Laboratory 2*, 2 March 2023, Section 3.4, “Performance Analysis”.
+- *49202 Communication Protocols – Laboratory Notes: Laboratory 3*, 3 March 2021, Section 4.1, “Basic functionality of iperf3”.
