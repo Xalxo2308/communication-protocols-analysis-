@@ -23,8 +23,11 @@ The highest-layer protocol shown in the Wireshark packet list does not mean that
 
 The supplied Lab 2 notes describe **Frame 18** in their illustrative Wireshark capture as a DNS response.
 
+![Redrawn Wireshark Frame 18 DNS response from the UTS Lab 2 handout](../screenshots/lab2-wireshark-frame18.svg)
+
 | Layer | Field | Handout value |
 |---|---|---|
+| Ethernet II | Source MAC | aa:d8:55:4b:74:9e |
 | Ethernet II | Destination MAC | 52:c4:44:86:73:c6 |
 | IPv4 | Source address | 10.1.9.254 |
 | IPv4 | Destination address | 10.0.6.1 |
@@ -96,4 +99,4 @@ The supplied handout provides one worked DNS packet example. No separate student
 
 ## Source
 
-- *49202 Communication Protocols – Laboratory Notes: Laboratory 2*, 2 March 2023, Wireshark PDU inspection section and Figure 2.
+- *49202 Communication Protocols – Laboratory Notes: Laboratory 2*, 2 March 2023, Wireshark PDU inspection section and Figure 2 (handout page 7).
