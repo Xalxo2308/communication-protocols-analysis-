@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repository records laboratory work and supporting technical analysis for **Communication Protocols (49202)**, completed as part of the Master of Engineering (Telecommunications) program at the University of Technology Sydney (UTS).
+This repository records laboratory work and supporting technical analysis for **Communication Protocols (49202)**, completed as part of the Master of Engineering (Telecommunications & Electronics) program at the University of Technology Sydney (UTS).
 
 The laboratory material covers a Mininet-emulated OSPF network, packet capture and protocol inspection with Wireshark, display filtering, TCP stream analysis, application throughput measurements, and TCP congestion-control experiments using `iperf3`.
 
